@@ -1,0 +1,29 @@
+{
+  "placeholder": true,
+  "_comment": [
+    "General education and bachelor's degree requirements shown in the plan editor sidebar.",
+    "",
+    "`code` matches the designations in courses.attributes, which seed_gen_ed.py fills from the",
+    "catalog export's General Education/Baccalaureate Degree Designation column (see",
+    "gen_ed_codes.py for how combined designations like DVHF are split).",
+    "",
+    "The credit totals have NOT been checked against the official University of Utah",
+    "requirements. Delete the \"placeholder\": true line above once they have. Language (LR)",
+    "and Disciplinary Inquiry (DI) are BA/methods options and are not listed."
+  ],
+  "requirements": [
+    { "code": "WR1", "name": "Writing 1",                         "group": "general_education", "required_credits": 3 },
+    { "code": "WR2", "name": "Writing 2",                         "group": "general_education", "required_credits": 3 },
+    { "code": "QL",  "name": "Quantitative Literacy",             "group": "general_education", "required_credits": 3 },
+    { "code": "AI",  "name": "American Institutions",             "group": "general_education", "required_credits": 3 },
+    { "code": "FF",  "name": "Fine Arts Exploration",             "group": "general_education", "required_credits": 6 },
+    { "code": "HF",  "name": "Humanities Exploration",            "group": "general_education", "required_credits": 6 },
+    { "code": "BF",  "name": "Social/Behavioral Science Exploration", "group": "general_education", "required_credits": 6 },
+    { "code": "PS",  "name": "Physical Sciences",                 "group": "general_education", "required_credits": 3 },
+    { "code": "LS",  "name": "Life Sciences",                     "group": "general_education", "required_credits": 3 },
+    { "code": "DV",  "name": "Diversity",                         "group": "bachelors",         "required_credits": 3 },
+    { "code": "IR",  "name": "International",                     "group": "bachelors",         "required_credits": 3 },
+    { "code": "CW",  "name": "Upper Division Writing", "group": "bachelors",      "required_credits": 6 },
+    { "code": "QI",  "name": "Quantitative Intensive",            "group": "bachelors",         "required_credits": 6 }
+  ]
+}

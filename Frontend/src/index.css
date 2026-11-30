@@ -1,0 +1,334 @@
+@import "tailwindcss";
+
+/* Must live in @layer base — Tailwind v4 emits utilities in @layer utilities,
+   and unlayered rules always win over layered ones regardless of specificity.
+   An unlayered reset here would silently zero out Tailwind padding and
+   margin utilities. */
+@layer base {
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: 'DM Sans', system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  #root {
+    min-height: 100vh;
+  }
+}
+
+/* ── Hide scrollbars globally (scroll still works) ───────────────
+   Unlayered on purpose: rules in @layer base lose to Tailwind's
+   layered utilities, and ::-webkit-scrollbar in particular is
+   unreliable inside a cascade layer. */
+* {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+*::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+@keyframes gridScroll {
+  from { background-position: 0 0; }
+  to   { background-position: 0 var(--grid-scroll-distance, 48px); }
+}
+
+/* ── Page wipe — maroon curtain sweeps up to cover, then off the top ──
+   Used for the dashboard → plan-editor transition (and its mirror image,
+   plan-editor → dashboard, which sweeps down instead). Unlayered to match
+   gridScroll above; animates transform only so it stays on the compositor. */
+.page-wipe {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483000;
+  background: #7f1d1d;
+  transform: translateY(100%);
+  pointer-events: auto;
+  will-change: transform;
+}
+.page-wipe--cover  { animation: pageWipeCover  440ms cubic-bezier(0.7, 0, 0.3, 1) forwards; }
+.page-wipe--reveal { animation: pageWipeReveal 460ms cubic-bezier(0.7, 0, 0.3, 1) forwards; }
+.page-wipe--cover-reverse  { animation: pageWipeCoverReverse  440ms cubic-bezier(0.7, 0, 0.3, 1) forwards; }
+.page-wipe--reveal-reverse { animation: pageWipeRevealReverse 460ms cubic-bezier(0.7, 0, 0.3, 1) forwards; }
+
+@keyframes pageWipeCover {
+  from { transform: translateY(100%); }
+  to   { transform: translateY(0); }
+}
+@keyframes pageWipeReveal {
+  from { transform: translateY(0); }
+  to   { transform: translateY(-100%); }
+}
+@keyframes pageWipeCoverReverse {
+  from { transform: translateY(-100%); }
+  to   { transform: translateY(0); }
+}
+@keyframes pageWipeRevealReverse {
+  from { transform: translateY(0); }
+  to   { transform: translateY(100%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page-wipe--cover,
+  .page-wipe--reveal,
+  .page-wipe--cover-reverse,
+  .page-wipe--reveal-reverse { animation: none; }
+}
+
+/* Spinner shown on the curtain while it holds, waiting for the destination
+   page's data to finish loading. Fade-in is delayed until the cover sweep
+   (440ms) has finished, so it never appears mid-slide or flashes on fast
+   loads that clear the curtain almost immediately. */
+.page-wipe__spinner {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 34px;
+  height: 34px;
+  margin: -17px 0 0 -17px;
+  border: 3px solid rgba(242, 235, 227, 0.25);
+  border-top-color: #f2ebe3;
+  border-radius: 50%;
+  opacity: 0;
+  animation:
+    pageWipeSpinnerFadeIn 0.25s ease 440ms forwards,
+    pageWipeSpin 0.8s linear 440ms infinite;
+}
+
+@keyframes pageWipeSpinnerFadeIn {
+  to { opacity: 1; }
+}
+@keyframes pageWipeSpin {
+  to { transform: rotate(360deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page-wipe__spinner {
+    animation: none;
+    opacity: 1;
+  }
+}
+
+/* ── Plan-editor entrance animations ─────────────────────────────
+   Applied to elements as they first populate after the page loads.
+   `both` fill-mode holds the from-state so nothing flashes before its
+   (optionally staggered) animation-delay elapses. */
+.plan-rise     { animation: planRise 1.1s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.plan-slide-in { animation: planSlideIn 1.2s cubic-bezier(0.22, 1, 0.36, 1) both; }
+
+/* Plan editor sidebar: requirements list <-> course panel */
+.sidebar-track { transition: transform 0.45s cubic-bezier(0.32, 0.72, 0, 1); }
+
+@keyframes planRise {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes planSlideIn {
+  from { opacity: 0; transform: translateX(-14px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+/* Plan editor year arrows: a pulse runs through the strokes toward the
+   next/previous year while the group drifts that way. Hovering quickens it. */
+.year-arrow .year-arrow__strokes {
+  animation: yearArrowDrift 2.4s ease-in-out infinite;
+}
+.year-arrow .year-arrow__strokes path {
+  opacity: 0.22;
+  animation: yearArrowPulse 2.4s ease-in-out infinite;
+}
+.year-arrow.is-hot .year-arrow__strokes,
+.year-arrow.is-hot .year-arrow__strokes path { animation-duration: 1.1s; }
+
+@keyframes yearArrowPulse {
+  0%, 100% { opacity: 0.22; }
+  30%      { opacity: 1; }
+  60%      { opacity: 0.22; }
+}
+@keyframes yearArrowDrift {
+  0%, 100% { transform: translateY(1.5px); }
+  50%      { transform: translateY(-2.5px); }
+}
+
+/* Add-a-class modal: the body swaps between offered / custom, and search
+   results settle in one after another */
+@keyframes addCourseBodyIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes addCourseResultIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .plan-rise,
+  .plan-slide-in,
+  .add-course-body,
+  .add-course-body [role="option"] { animation: none !important; }
+  .year-arrow .year-arrow__strokes { animation: none; }
+  .year-arrow .year-arrow__strokes path { animation: none; opacity: 0.8; }
+  .sidebar-track { transition: none; }
+}
+
+/* ── Plan card enter/exit — a new plan settles in; a deleted plan
+   shrinks, fades and slides out before it's removed from the list. ── */
+.plan-card-enter { animation: planCardEnter 0.5s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.plan-card-exit  {
+  overflow: hidden;
+  animation: planCardExit 0.4s cubic-bezier(0.55, 0, 0.85, 0.35) forwards;
+}
+
+@keyframes planCardEnter {
+  from { opacity: 0; transform: scale(0.96) translateY(10px); }
+  to   { opacity: 1; transform: scale(1) translateY(0); }
+}
+@keyframes planCardExit {
+  from { opacity: 1; transform: scale(1) translateY(0); max-height: 200px; }
+  to   { opacity: 0; transform: scale(0.94) translateY(-6px); max-height: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .plan-card-enter,
+  .plan-card-exit { animation: none; }
+}
+
+/* ── Inner card — UIverse slide-in fill (bottom → top) ────────── */
+.plan-card-inner {
+  position: relative;
+  overflow: hidden;
+  border-radius: 2px;
+}
+
+/* All direct children sit above the ::before fill layer */
+.plan-card-inner > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* Thin maroon strip at the bottom that slides upward on hover */
+.plan-card-inner::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 3px;
+  background: #7f1d1d;
+  z-index: 0;
+  transition: height 0.5s cubic-bezier(0.45, 0, 0.32, 1);
+}
+
+.plan-card-inner:hover::before {
+  height: 100%;
+}
+
+/* ── Input focus underline — grows from center when a field is clicked ── */
+.input-underline {
+  position: absolute;
+  left: 0;
+  bottom: -1px;
+  width: 100%;
+  height: 2px;
+  background: #7f1d1d;
+  transform-origin: center;
+  transform: scaleX(0);
+  transition: transform 0.25s cubic-bezier(0.45, 0, 0.32, 1);
+  pointer-events: none;
+}
+
+/* ── Prerequisite-violation flash — pulses a red glow around the
+   semester column a course was dropped into when the backend rejects
+   the add (unmet prerequisite), then fades. ── */
+.prereq-error-flash { animation: prereqErrorFlash 1.1s ease-out; }
+
+/* Course card and semester header controls stay out of the way until the
+   card is pointed at or focused. Touch screens can't hover, so they keep
+   them visible there. */
+.course-card-actions,
+.semester-hover-only {
+  opacity: 0;
+  transition: opacity 0.15s;
+}
+.course-card:hover .course-card-actions,
+.course-card:focus-within .course-card-actions,
+.semester-header:hover .semester-hover-only,
+.semester-header:focus-within .semester-hover-only {
+  opacity: 1;
+}
+@media (hover: none) {
+  .course-card-actions,
+  .semester-hover-only { opacity: 1; }
+}
+
+@keyframes prereqErrorFlash {
+  0%   { box-shadow: 0 0 0 3px rgba(220,38,38,0.55), 0 0 18px rgba(220,38,38,0.45); }
+  60%  { box-shadow: 0 0 0 3px rgba(220,38,38,0.35), 0 0 14px rgba(220,38,38,0.28); }
+  100% { box-shadow: 0 0 0 0 rgba(220,38,38,0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .prereq-error-flash { animation: none; }
+}
+
+/* ── Onboarding tutorial — a pulsing maroon ring around the step's real
+   element, and its callout easing in beside it ── */
+.tutorial-ring    { animation: tutorialRingPulse 1.6s ease-in-out infinite; }
+.tutorial-callout { animation: tutorialCalloutIn 0.35s cubic-bezier(0.22, 1, 0.36, 1) both; }
+
+@keyframes tutorialRingPulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(127,29,29,0.35); }
+  50%      { box-shadow: 0 0 0 6px rgba(127,29,29,0); }
+}
+@keyframes tutorialCalloutIn {
+  from { opacity: 0; transform: translateY(4px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tutorial-ring,
+  .tutorial-callout { animation: none; }
+}
+
+/* ── Survey-mark corner brackets — registration marks for a plotted panel ── */
+.plot-corner {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  border: 1px solid #c9bbae;
+  pointer-events: none;
+}
+.plot-corner--tl { top: 8px; left: 8px; border-right: none; border-bottom: none; }
+.plot-corner--tr { top: 8px; right: 8px; border-left: none; border-bottom: none; }
+.plot-corner--bl { bottom: 8px; left: 8px; border-right: none; border-top: none; }
+.plot-corner--br { bottom: 8px; right: 8px; border-left: none; border-top: none; }
+
+@media print {
+  @page {
+    size: landscape;
+    margin: 0.5in;
+  }
+
+  .screen-only {
+    display: none !important;
+  }
+
+  .print-only {
+    display: block !important;
+  }
+
+  body,
+  #root {
+    height: auto !important;
+    overflow: visible !important;
+    background: white !important;
+  }
+}

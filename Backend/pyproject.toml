@@ -1,0 +1,40 @@
+[project]
+name = "degreemap"
+version = "0.1.0"
+requires-python = ">=3.12"
+dependencies = [
+    "sqlmodel",
+    "psycopg2-binary",
+    "fastapi>=0.133.0",
+    "uvicorn>=0.41.0",
+    "pydantic-settings>=2.13.1",
+    "pyjwt[crypto]>=2.10.0",
+    # Required by pydantic's EmailStr, used in app/schemas/user.py. Without it
+    # every test that touches a User schema fails at import time.
+    "email-validator>=2.3.0",
+    "httpx>=0.28.1",
+]
+authors = [
+    { name = "Alyssa Grasso (u1414229)", email = "u1414229@utah.edu" },
+    { name = "David Gauvreau (u1463743)", email = "u1463743@utah.edu"},
+    { name = "Hudson Collier (u1424286)", email = "u1424286@utah.edu"},
+    { name = "Tanya Yu (u0901398)", email = "u0901398@utah.edu"}
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=9.0.2",
+    "ruff>=0.15.5",
+]
+
+[tool.pytest.ini_options]
+# The suite is named *_tests.py, which pytest does NOT collect by default
+# (it looks for test_*.py). Without this line the whole suite silently
+# "passes" by never running. Found Aug 2026.
+python_files = ["*_tests.py", "test_*.py"]
+testpaths = ["tests"]
+# Puts Backend/ on the import path so `from app...` resolves. Without this,
+# `uv run pytest` fails with "No module named 'app'" -- `python -m pytest`
+# happens to work because the -m form adds the current directory itself,
+# which is why this was missed the first time round.
+pythonpath = ["."]

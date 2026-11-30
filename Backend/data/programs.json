@@ -1,0 +1,553 @@
+{
+  "placeholder": true,
+  "_comment": [
+    "Programs and their requirement groups, loaded by seed_db.py, which makes each listed",
+    "program's groups in the database match this file exactly (adding, updating and removing).",
+    "",
+    "Computer Science major: the nine CS degree audit groups, exported from the database on",
+    "2026-09-30.",
+    "",
+    "Data Science and Software Development majors (rebuilt 2026-10-06) follow the School of",
+    "Computing's official sheets:",
+    "  DS: 'BS in Data Science Degree Requirements' (2021-22) with the Data Analysis Breadth and",
+    "      Data Domain elective lists (cs.utah.edu/data-science-electives, July 2026).",
+    "  SD: 'Software Development B.S. Degree Requirements 2024-25' and the handbook's Design,",
+    "      Management, Entrepreneurship electives (handbook.cs.utah.edu, 2024-25).",
+    "Rules given as ranges are expanded against the catalog: SD Electives are CS courses",
+    "3000-5999 of 3+ credits, minus SD's required and capstone courses and the handbook's",
+    "exclusions; Design/Management/Entrepreneurship includes MGT 3000-5999 of 3+ credits.",
+    "SD Math/Science Elective is an approximation: the sheet's rule (courses with MATH 1210 as",
+    "a pre- or co-requisite) can't be read reliably from the parsed prerequisites, so it uses",
+    "the CS major's audit list plus CS 2100 and MATH 1220.",
+    "Groups with alternatives count one path's credits (e.g. Pre-Major counts CS 1420, not",
+    "CS 1400 + CS 1410). Gen-ed requirements are separate, in gen_ed.json.",
+    "",
+    "Still marked placeholder until an advisor confirms the DS and SD groups and the CS minor."
+  ],
+  "programs": [
+    {
+      "name": "Computer Science",
+      "type": "major",
+      "categories": [
+        {
+          "name": "Foundation - Computer Programming",
+          "required_credits": 8,
+          "courses": [
+            "CS 1400",
+            "CS 1410",
+            "CS 1420",
+            "CS 2420"
+          ]
+        },
+        {
+          "name": "Foundation - Calculus",
+          "required_credits": 4,
+          "courses": [
+            "MATH 1210",
+            "MATH 1215",
+            "MATH 1310"
+          ]
+        },
+        {
+          "name": "Upper Division Writing",
+          "required_credits": 3,
+          "courses": [
+            "HONOR 3200",
+            "WRTG 3014",
+            "WRTG 3015"
+          ]
+        },
+        {
+          "name": "Math",
+          "required_credits": 11,
+          "courses": [
+            "CS 3130",
+            "MATH 1220",
+            "MATH 1320",
+            "MATH 2270",
+            "MATH 2271",
+            "MATH 3070"
+          ]
+        },
+        {
+          "name": "Math/Science Elective",
+          "required_credits": 3,
+          "courses": [
+            "BIOL 1610",
+            "CHEM 1210",
+            "ECE 2210",
+            "ECE 2240",
+            "MATH 2210",
+            "MATH 2280",
+            "MATH 3100",
+            "MATH 3210",
+            "MATH 3220",
+            "MATH 4030",
+            "MATH 4400",
+            "MATH 5470",
+            "MATH 5600",
+            "MATH 5610",
+            "PHYS 2010",
+            "PHYS 2210",
+            "PHYS 2220"
+          ]
+        },
+        {
+          "name": "CS Core",
+          "required_credits": 18,
+          "courses": [
+            "CS 2100",
+            "CS 3130",
+            "CS 3500",
+            "CS 3505",
+            "CS 3810",
+            "CS 4150",
+            "CS 4400",
+            "MATH 2200"
+          ]
+        },
+        {
+          "name": "Theory",
+          "required_credits": 3,
+          "courses": [
+            "CS 3100",
+            "CS 3200"
+          ]
+        },
+        {
+          "name": "Capstone",
+          "required_credits": 6,
+          "courses": [
+            "CS 4000",
+            "CS 4500",
+            "CS 4940",
+            "CS 4960",
+            "CS 4961",
+            "CS 4962",
+            "CS 4963",
+            "CS 4964",
+            "CS 4970",
+            "CS 4998",
+            "CS 4999"
+          ]
+        },
+        {
+          "name": "CS Electives",
+          "required_credits": 21,
+          "courses": [
+            "CS 3011",
+            "CS 3020",
+            "CS 3090",
+            "CS 3100",
+            "CS 3130",
+            "CS 3190",
+            "CS 3200",
+            "CS 3350",
+            "CS 3390",
+            "CS 3500",
+            "CS 3505",
+            "CS 3520",
+            "CS 3535",
+            "CS 3540",
+            "CS 3545",
+            "CS 3550",
+            "CS 3700",
+            "CS 3710",
+            "CS 3810",
+            "CS 3960",
+            "CS 4000",
+            "CS 4010",
+            "CS 4011",
+            "CS 4150",
+            "CS 4230",
+            "CS 4300",
+            "CS 4400",
+            "CS 4440",
+            "CS 4470",
+            "CS 4480",
+            "CS 4500",
+            "CS 4530",
+            "CS 4540",
+            "CS 4550",
+            "CS 4560",
+            "CS 4600",
+            "CS 4640",
+            "CS 4710",
+            "CS 4940",
+            "CS 4970",
+            "CS 4998",
+            "CS 4999",
+            "CS 5010",
+            "CS 5020",
+            "CS 5100",
+            "CS 5110",
+            "CS 5140",
+            "CS 5150",
+            "CS 5310",
+            "CS 5320",
+            "CS 5340",
+            "CS 5350",
+            "CS 5353",
+            "CS 5360",
+            "CS 5460",
+            "CS 5490",
+            "CS 5493",
+            "CS 5494",
+            "CS 5495",
+            "CS 5496",
+            "CS 5530",
+            "CS 5550",
+            "CS 5610",
+            "CS 5620",
+            "CS 5630",
+            "CS 5635",
+            "CS 5710",
+            "CS 5720",
+            "CS 5740",
+            "CS 5745",
+            "CS 5780",
+            "CS 5789"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Computer Science",
+      "type": "minor",
+      "categories": [
+        {
+          "name": "Minor Core",
+          "required_credits": 18,
+          "courses": [
+            "CS 1400",
+            "CS 1410",
+            "CS 2420",
+            "CS 3500"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Data Science",
+      "type": "major",
+      "categories": [
+        {
+          "name": "Pre-Major",
+          "required_credits": 16,
+          "courses": [
+            "CS 1400",
+            "CS 1410",
+            "CS 1420",
+            "CS 2420",
+            "MATH 1210",
+            "MATH 1310",
+            "MATH 1220",
+            "MATH 1320"
+          ]
+        },
+        {
+          "name": "Analytical Foundations",
+          "required_credits": 17.0,
+          "courses": [
+            "CS 2100",
+            "MATH 2270",
+            "MATH 3070",
+            "CS 3130",
+            "MATH 3080",
+            "DS 3190"
+          ]
+        },
+        {
+          "name": "Computing Foundations",
+          "required_credits": 10.0,
+          "courses": [
+            "DS 2500",
+            "CS 3500",
+            "CS 4150"
+          ]
+        },
+        {
+          "name": "Core Data Science",
+          "required_credits": 15.0,
+          "courses": [
+            "DS 3390",
+            "DS 4140",
+            "DS 4350",
+            "DS 4530",
+            "DS 4630"
+          ]
+        },
+        {
+          "name": "Data Analysis Breadth Electives",
+          "required_credits": 9,
+          "courses": [
+            "CS 3540",
+            "CS 4300",
+            "CS 4640",
+            "CS 5150",
+            "CS 5340",
+            "CS 5320",
+            "CS 5353",
+            "CS 5635",
+            "MATH 5010",
+            "MATH 5040",
+            "MATH 5080",
+            "MATH 5090",
+            "MATH 5770",
+            "CS 6190",
+            "CS 6530",
+            "CS 6640"
+          ]
+        },
+        {
+          "name": "Data Domain Electives",
+          "required_credits": 9,
+          "courses": [
+            "ANTH 5234",
+            "ASTR 3850",
+            "ASTR 4060",
+            "ATMOS 3000",
+            "ATMOS 5340",
+            "ATMOS 5400",
+            "BIOL 3515",
+            "BME 3101",
+            "BME 3202",
+            "BME 6005",
+            "BME 6770",
+            "BME 6780",
+            "BMI 5010",
+            "BMI 5018",
+            "BMI 5030",
+            "BMI 6015",
+            "BMI 6060",
+            "ECON 3100",
+            "ECON 3200",
+            "ECON 3500",
+            "ECON 3540",
+            "ECON 4650",
+            "FINAN 3000",
+            "FINAN 3140",
+            "FINAN 4070",
+            "FINAN 5050",
+            "FINAN 5115",
+            "FINAN 5140",
+            "GEO 3070",
+            "GEOG 3020",
+            "GEOG 3110",
+            "GEOG 4140",
+            "GEOG 5110",
+            "GEOG 4150",
+            "GEOG 5160",
+            "GNDR 3635",
+            "LING 2475",
+            "LING 3020",
+            "LING 3340",
+            "ME EN 3310",
+            "ME EN 3315",
+            "ME EN 4650",
+            "ME EN 5035",
+            "PHIL 3200",
+            "PHIL 3210",
+            "PHIL 3440",
+            "PHIL 5200",
+            "PHIL 5210",
+            "PHIL 5220",
+            "POLS 3001",
+            "POLS 6001",
+            "PRT 3780",
+            "PSY 3000",
+            "QAMO 2011",
+            "QAMO 3010",
+            "QAMO 3201",
+            "QAMO 4651",
+            "ROBOT 6400",
+            "SOC 3673",
+            "STAT 5003",
+            "WRTG 4030"
+          ]
+        },
+        {
+          "name": "Capstone",
+          "required_credits": 6,
+          "courses": [
+            "DS 4800",
+            "DS 4850",
+            "DS 4940",
+            "DS 4970"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Software Development",
+      "type": "major",
+      "categories": [
+        {
+          "name": "Pre-Major",
+          "required_credits": 15,
+          "courses": [
+            "CS 1810",
+            "CS 1400",
+            "CS 1410",
+            "CS 1420",
+            "CS 2420",
+            "MATH 1210",
+            "MATH 1310"
+          ]
+        },
+        {
+          "name": "Math/Science Elective",
+          "required_credits": 6,
+          "courses": [
+            "BIOL 1610",
+            "CHEM 1210",
+            "ECE 2210",
+            "ECE 2240",
+            "MATH 2210",
+            "MATH 2280",
+            "MATH 3100",
+            "MATH 3210",
+            "MATH 3220",
+            "MATH 4030",
+            "MATH 4400",
+            "MATH 5470",
+            "MATH 5600",
+            "MATH 5610",
+            "PHYS 2010",
+            "PHYS 2210",
+            "PHYS 2220",
+            "CS 2100",
+            "MATH 1220"
+          ]
+        },
+        {
+          "name": "SD Requirements",
+          "required_credits": 32.0,
+          "courses": [
+            "DS 2500",
+            "CS 3090",
+            "CS 3500",
+            "CS 3505",
+            "CS 3540",
+            "CS 3550",
+            "CS 4550",
+            "CS 4440",
+            "CS 4530",
+            "CS 4011",
+            "CS 5530"
+          ]
+        },
+        {
+          "name": "SD Electives",
+          "required_credits": 12,
+          "courses": [
+            "CS 3100",
+            "CS 3130",
+            "CS 3190",
+            "CS 3200",
+            "CS 3350",
+            "CS 3520",
+            "CS 3535",
+            "CS 3536",
+            "CS 3545",
+            "CS 3700",
+            "CS 3710",
+            "CS 3810",
+            "CS 4010",
+            "CS 4150",
+            "CS 4230",
+            "CS 4300",
+            "CS 4305",
+            "CS 4400",
+            "CS 4405",
+            "CS 4470",
+            "CS 4480",
+            "CS 4540",
+            "CS 4545",
+            "CS 4560",
+            "CS 4600",
+            "CS 4640",
+            "CS 4940",
+            "CS 4970",
+            "CS 4999",
+            "CS 5000",
+            "CS 5010",
+            "CS 5020",
+            "CS 5100",
+            "CS 5110",
+            "CS 5140",
+            "CS 5150",
+            "CS 5310",
+            "CS 5320",
+            "CS 5340",
+            "CS 5350",
+            "CS 5353",
+            "CS 5354",
+            "CS 5360",
+            "CS 5460",
+            "CS 5490",
+            "CS 5493",
+            "CS 5494",
+            "CS 5495",
+            "CS 5496",
+            "CS 5550",
+            "CS 5610",
+            "CS 5620",
+            "CS 5630",
+            "CS 5635",
+            "CS 5710",
+            "CS 5720",
+            "CS 5740",
+            "CS 5745",
+            "CS 5780",
+            "CS 5789"
+          ]
+        },
+        {
+          "name": "Design/Management/Entrepreneurship",
+          "required_credits": 6,
+          "courses": [
+            "DES 1630",
+            "DES 2615",
+            "ENTP 1020",
+            "ENGIN 5020",
+            "ENGIN 5030",
+            "ENGIN 5790",
+            "ENGIN 5791",
+            "MGT 3000",
+            "MGT 3030",
+            "MGT 3031",
+            "MGT 3600",
+            "MGT 3710",
+            "MGT 3750",
+            "MGT 3810",
+            "MGT 3815",
+            "MGT 3900",
+            "MGT 4810",
+            "MGT 4860",
+            "MGT 4900",
+            "MGT 5500",
+            "MGT 5510",
+            "MGT 5520",
+            "MGT 5530",
+            "MGT 5590",
+            "MGT 5600",
+            "MGT 5710",
+            "MGT 5820",
+            "MGT 5830",
+            "MGT 5880",
+            "MGT 5910"
+          ]
+        },
+        {
+          "name": "Capstone",
+          "required_credits": 6,
+          "courses": [
+            "CS 4000",
+            "CS 4500"
+          ]
+        }
+      ]
+    }
+  ]
+}

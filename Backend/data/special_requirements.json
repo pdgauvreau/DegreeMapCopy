@@ -1,0 +1,52 @@
+{
+  "placeholder": true,
+  "_comment": [
+    "Honors Program and experiential learning requirements, shown in their own sidebar section.",
+    "",
+    "The catalog export DegreeMap loads has no Honors, Community-Engaged Learning or Capstone",
+    "designations, so each group says which courses count with rules over the catalog:",
+    "  departments    every course in these departments",
+    "  name_patterns  course names containing this text (case-insensitive)",
+    "  codes          these exact courses, e.g. \"CS 4000\"",
+    "  exclude_name_patterns  minus courses whose names contain this text",
+    "A group with \"rule\": \"abroad_credits\" counts the credits planned in study abroad semesters",
+    "instead of listing courses.",
+    "",
+    "The credit totals and course lists have NOT been checked against the official University of",
+    "Utah requirements (Honors College degree requirements, the CEL and capstone designation",
+    "lists). Delete the \"placeholder\": true line above once they have."
+  ],
+  "requirements": [
+    {
+      "code": "HON", "name": "Honors Coursework", "group": "honors", "required_credits": 21,
+      "description": "Honors College courses and honors sections",
+      "departments": ["HONOR"], "name_patterns": ["honors"], "exclude_name_patterns": ["honors thesis"]
+    },
+    {
+      "code": "HONT", "name": "Honors Thesis", "group": "honors", "required_credits": 3,
+      "description": "A thesis or project with a faculty mentor, usually senior year",
+      "name_patterns": ["honors thesis"]
+    },
+    {
+      "code": "CAP", "name": "Capstone", "group": "experiential", "required_credits": 3,
+      "description": "A senior design, project or thesis course",
+      "name_patterns": ["senior project", "sr project", "senior thesis", "senior design", "capstone"],
+      "codes": ["CS 4000", "CS 4500", "ME EN 4000", "ME EN 4010"]
+    },
+    {
+      "code": "CEL", "name": "Community-Engaged Learning", "group": "experiential", "required_credits": 3,
+      "description": "Service learning: coursework with a community partner",
+      "name_patterns": ["community engaged", "community-engaged", ": cel"]
+    },
+    {
+      "code": "INT", "name": "Internship", "group": "experiential", "required_credits": 3,
+      "description": "Credit-bearing internship or practicum",
+      "name_patterns": ["internship"]
+    },
+    {
+      "code": "SA", "name": "Study Abroad Credits", "group": "experiential", "required_credits": 12,
+      "description": "Credits planned in study abroad semesters",
+      "rule": "abroad_credits"
+    }
+  ]
+}

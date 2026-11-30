@@ -1,0 +1,398 @@
+DegreeMap Catalog Parse Report (v2)
+============================================================
+Source file:            courses-report.csv
+Departments parsed:     ALL
+
+COURSES
+----------------------------------------
+  Courses written:            11946
+  With a real title:          1040   (8%)
+  Title falls back to code:   10906
+  NOTE: this export has no course-title column. Titles above were
+  recovered from the Cross Listed Courses field only. A second data
+  source is required to name the rest.
+
+PREREQUISITES
+----------------------------------------
+  Courses with requisite text: 6323
+  Requirement groups built:    5677
+    of which are OR-groups:    1992
+  Individual member rows:      9418
+  Corequisite rows:            702
+  Advisory rows (has a human escape hatch): 1737
+  Unenforceable notes captured: 3722
+  Edges dropped (target not in catalog): 643
+
+PARSE CONFIDENCE
+----------------------------------------
+  high    1529   fully understood, safe to import
+  medium  3227   understood, plus a human condition we display but cannot check
+  low     1567   a human should read these
+
+SAMPLE: KEY CS CHAINS
+----------------------------------------
+  CS 1400
+    prereq:   + notes: AP CalcAB score of 3+; AP CalcBC score of 3+
+    coreq:  (MATH 1050 OR MATH 1060 OR MATH 1080 OR MATH 1210 OR MATH 1215 OR MATH 1250 OR MATH 1310 OR MATH 1311 OR [Higher Math])
+  CS 1410
+    prereq: CS 1400
+    coreq:  (MATH 1060 OR MATH 1080 OR MATH 1210 OR MATH 1215 OR MATH 1220 OR MATH 1250 OR MATH 1310 OR MATH 1311 OR [Higher Math] OR [AP CalcAB score 4+] OR [AP CalcBC score 3+])
+  CS 2420
+    prereq: (CS 1410 OR CS 1420 OR [AP CS-A score of 5])
+  CS 3500
+    prereq: (CS 1400 OR CS 1420) AND (CS 1410 OR CS 1420) AND CS 2420 AND MATH 1210  + notes: Major or Minor in Kahlert School of Computing or ECE or Major in Physics
+  CS 3505
+    prereq: CS 3500 AND (CS 1400 OR CS 1420) AND (CS 1410 OR CS 1420) AND CS 2420 AND MATH 1210  + notes: Major or Minor in Kahlert School of Computing or ECE
+  CS 4150
+    prereq: (CS 2100 OR MATH 2200) AND CS 3500 AND (CS 1400 OR CS 1420) AND (CS 1410 OR CS 1420) AND CS 2420 AND MATH 1210  + notes: Major or Minor in KSoC or ECE
+  CS 4400
+    prereq: CS 3810 AND (CS 1400 OR CS 1420) AND (CS 1410 OR CS 1420) AND CS 2420 AND MATH 1210  + notes: Major or Minor in Kahlert School of Computing or ECE
+  CS 4530
+    prereq: CS 3505 AND (CS 1400 OR CS 1420) AND (CS 1410 OR CS 1420) AND CS 2420 AND MATH 1210  + notes: Major or Minor in Kahlert School of Computing or ECE
+
+NEEDS A HUMAN READ
+----------------------------------------
+  ACCTG 4999
+    raw:    Business Honors Advisor approval.
+    parsed:   + notes: Advisor approval
+    didn't understand: Business, Honors
+
+  ACCTG 6000
+    raw:    Graduate Standing AND MBA status in the School of Business.
+    parsed:   + notes: Graduate Standing
+    didn't understand: MBA, School, Business
+
+  ACCTG 6001
+    raw:    ACCTG 6000 AND Graduate Standing AND Master of Business Administration status in the School of Business.
+    parsed: ACCTG 6000  + notes: Graduate Standing
+    didn't understand: Master, Business, Administration, School, Business
+
+  ACCTG 6002
+    raw:    (ACCTG 6001 OR Master of Accounting status in the School of Business) AND Graduate Standing.
+    parsed: ACCTG 6001  + notes: Graduate Standing
+    didn't understand: Master, Accounting, School, Business
+
+  ACCTG 6100
+    raw:    Executive MBA status in the School of Business.
+    parsed: (no requisites)
+    didn't understand: Executive, MBA, School, Business
+
+  ACCTG 6101
+    raw:    Executive MBA status in the School of Business.
+    parsed: (no requisites)
+    didn't understand: Executive, MBA, School, Business
+
+  ACCTG 6131
+    raw:    Executive MBA status in the School of Business.
+    parsed: (no requisites)
+    didn't understand: Executive, MBA, School, Business
+
+  AEROS 3000
+    raw:    AFROTC Student Eligible for Field Training
+    parsed: (no requisites)
+    didn't understand: AFROTC, Eligible, Field, Training
+
+  ANAT 6320
+    raw:    Admission to the Anatomical Health Sciences Graduate Certificate Program.
+    parsed:   + notes: Admission to the Anatomical Health Sciences Graduate Certificate
+    didn't understand: Program
+
+  ANAT 6330
+    raw:    Admission to the Anatomical Health Sciences Graduate Certificate program.
+    parsed:   + notes: Admission to the Anatomical Health Sciences Graduate Certificate
+    didn't understand: program
+
+  ANAT 6500
+    raw:    (Enrollment in the Anatomical Health Sciences Graduate Certificate program) AND (completion of ANAT 6300 AND ANAT 6310 AND ANAT 6320 AND ANAT 6330).
+    parsed: ANAT 6300 AND ANAT 6310 AND ANAT 6320 AND ANAT 6330  + notes: Enrollment in the Anatomical Health Sciences Graduate Certificate
+    didn't understand: program, completion
+
+  ANAT 6570
+    raw:    Enrolled in the Anatomical Health Sciences Graduate Certificate program.
+    parsed:   + notes: Enrolled in the Anatomical Health Sciences Graduate Certificate
+    didn't understand: program
+
+  ANAT 6950
+    raw:    Must Demonstrate Previous Anatomy Experience.
+    parsed: (no requisites)
+    didn't understand: Must, Demonstrate, Previous, Anatomy, Experience
+
+  ANAT 7730
+    raw:    One year of graduate study; a background in genetics and molecular biology. Students must have a laptop (preferably Macintosh). Some familiarity with Unix and R
+    parsed: (no requisites)
+    didn't understand: year, graduate, study, background, genetics, molecular, biology, must, have, laptop, preferably, Macintosh
+
+  ANES 7045
+    raw:    Successful completion of MSII coursework at an accredited medical school.
+    parsed: (no requisites)
+    didn't understand: Successful, completion, MSII, coursework, at, accredited, medical, school
+
+  ANES 7050
+    raw:    ANES 7040 OR ANES 7045 (Visiting Students).
+    parsed: (ANES 7040 OR ANES 7045)
+    didn't understand: Visiting
+
+  ANTH 2001
+    raw:    Anthropology Majors and Minors Only.
+    parsed: (no requisites)
+    didn't understand: Anthropology, Majors, Minors, Only
+
+  ANTH 3290
+    raw:    C or better in ((PSY 1010 OR PSY 1011, OR AP Psychology score of 3 or better, OR IB Psychology score of 5 or better), OR Integrative Human Biology minor OR ANTH
+    parsed: (PSY 1010 OR PSY 1011 OR ANTH 1020 OR ANTH 1050 OR [AP Psychology score of 3 or better] OR [IB Psychology score of 5])
+    didn't understand: Integrative, Human, Biology, minor
+
+  ANTH 3293
+    raw:    Prerequisties: ANTH1010 OR ANTH1020 OR ANTH1050.
+    parsed: (ANTH 1010 OR ANTH 1020 OR ANTH 1050)
+    didn't understand: Prerequisties
+
+  ANTH 4900
+    raw:    Sophomore, Junior, OR Senior Standing AND ANTH 1010.
+    parsed: ANTH 1010
+    didn't understand: Sophomore, Junior, Senior
+
+  ANTH 4955
+    raw:    Junior or Senior Standing
+    parsed: (no requisites)
+    didn't understand: Junior, Senior
+
+  ANTH 5221
+    raw:    Junior level or higher AND MATH 1170 OR MATH 1210 OR MATH 1215 OR MATH 1250 OR MATH 1310 OR MATH 1311 OR any QR course.
+    parsed: (MATH 1170 OR MATH 1210 OR MATH 1215 OR MATH 1250 OR MATH 1310 OR MATH 1311)
+    didn't understand: Junior, level, QR
+
+  ANTH 5230
+    raw:    "C-" or better in any QL course.
+    parsed: (no requisites)
+    didn't understand: QL
+
+  ANTH 5281
+    raw:    Junior or Senior standing OR ANTH 1010 OR ANTH 1020 OR ANTH 1050 OR ANTH 2281 OR ANTH 5461 OR BIOL 1610 OR BIOL 1620 OR BIOL 3410 OR BIOL 3430
+    parsed: (ANTH 1010 OR ANTH 1020 OR ANTH 1050 OR ANTH 2281 OR ANTH 5461 OR BIOL 1610 OR BIOL 1620 OR BIOL 3410 OR BIOL 3430)
+    didn't understand: Junior, Senior
+
+  ANTH 6425
+    raw:    Graduate Student Standing.
+    parsed: (no requisites)
+    didn't understand: Graduate
+
+  ARCH 6850
+    raw:    Admission to a Graduate Program in the Graduate School of Architecture.
+    parsed: (no requisites)
+    didn't understand: Admission, Graduate, Program, Graduate, School, Architecture
+
+  ART 2200
+    raw:    Pre-Major status OR Intermediate Status OR Full Major status in Art OR Minor status in Drawing.
+    parsed:   + notes: Full Major status in Art OR Minor status in Drawing
+    didn't understand: Pre-Major, Intermediate
+
+  ART 2300
+    raw:    Pre-Major status OR Intermediate Status OR Full Major Status in Art.
+    parsed:   + notes: Full Major Status in Art
+    didn't understand: Pre-Major, Intermediate
+
+  ART 2400
+    raw:    Pre-Major status OR Intermediate Status OR Full Major Status in Art.
+    parsed:   + notes: Full Major Status in Art
+    didn't understand: Pre-Major, Intermediate
+
+  ART 2520
+    raw:    Declared Emphasis in BFA Art OR Art Teaching OR completion of Graphic Design 1st year Review.
+    parsed: (no requisites)
+    didn't understand: Declared, Emphasis, BFA, Art, Art, Teaching, completion, Graphic, Design, st, year, Review
+
+  ART 2540
+    raw:    Declared Emphasis in BFA Studio Art, Art Teaching , or completion of Graphic Design 1st year Review
+    parsed: (no requisites)
+    didn't understand: Declared, Emphasis, BFA, Studio, Art, Art, Teaching, completion, Graphic, Design, st, year
+
+  ART 2715
+    raw:    (Declared Emphasis or Minor in Photography & Digital Imaging) OR (Full Major in Film & Media Arts) OR Instructor Consent
+    parsed:   + notes: Minor in Photography AND Digital Imaging); Full Major in Film AND Media Arts); Instructor Consent
+    didn't understand: Declared, Emphasis
+
+  ART 2740
+    raw:    Declared Emphasis in BFA Art OR Art Teaching OR completion of Graphic Design 1st year Advancement.
+    parsed: (no requisites)
+    didn't understand: Declared, Emphasis, BFA, Art, Art, Teaching, completion, Graphic, Design, st, year, Advancement
+
+  ART 2895
+    raw:    (Full Major in Studio Art BFA OR Art BFA Emphasis OR Art Teaching BFA) AND 'C' or better in 7 of the following (ART1101 OR 1102 OR 1103 OR 1104 OR 1105 OR 1106 
+    parsed: (ART 1101 OR ART 1102 OR ART 1103 OR ART 1104 OR ART 1105 OR ART 1106 OR ART 1107 OR ART 1108 OR ART 1109)  + notes: Full Major in Studio Art BFA OR Art BFA Emphasis OR Art Teaching BFA)
+    didn't understand: following
+
+  ART 3100
+    raw:    "C" or better in (ART2895 OR ART3520) OR Graphic Design 1st Yr Review OR Emphasis in Art BFA OR (Art Minor AND 3 of the following (ART1000 OR ART1020 OR ART1030
+    parsed: (ART 2895 OR ART 3520 OR ART 1000 OR ART 1020 OR ART 1030 OR ART 1055 OR ART 1080 OR ART 1103 OR ART 1104 OR ART 1106 OR ART 1109)
+    didn't understand: Graphic, Design, st, Yr, Review, Emphasis, Art, BFA, Art, Minor, following
+
+  ART 3105
+    raw:    Declared Emphasis in BFA Studio Art, Art Teaching , OR completion of Graphic Design 1st year Review.
+    parsed: (no requisites)
+    didn't understand: Declared, Emphasis, BFA, Studio, Art, Art, Teaching, completion, Graphic, Design, st, year
+
+  ART 3115
+    raw:    "C" or better in (ART2895 OR ART3520) OR Graphic Design 1st Yr Review OR Emphasis in Art BFA OR (Art Minor AND 3 of the following (ART1000 OR ART1020 OR ART1030
+    parsed: (ART 2895 OR ART 3520 OR ART 1000 OR ART 1020 OR ART 1030 OR ART 1055 OR ART 1080 OR ART 1103 OR ART 1104 OR ART 1106 OR ART 1109)
+    didn't understand: Graphic, Design, st, Yr, Review, Emphasis, Art, BFA, Art, Minor, following
+
+  ART 3120
+    raw:    "C" or better in (ART2895 OR ART3520) OR Graphic Design 1st Yr Review OR Emphasis in Art BFA OR (Art Minor AND 3 of the following (ART1000 OR ART1020 OR ART1030
+    parsed: (ART 2895 OR ART 3520 OR ART 1000 OR ART 1020 OR ART 1030 OR ART 1055 OR ART 1080 OR ART 1103 OR ART 1104 OR ART 1106 OR ART 1109)
+    didn't understand: Graphic, Design, st, Yr, Review, Emphasis, Art, BFA, Art, Minor, following
+
+  ART 3125
+    raw:    'C' or better in (ART2895 OR ART3520) OR Graphic Design 1st Yr Review OR Emphasis in Art BFA OR (Minor in Art AND 3 of the following (ART1000 OR ART1020 OR ART1
+    parsed: (ART 2895 OR ART 3520 OR [Minor in Art AND])
+    didn't understand: Graphic, Design, st, Yr, Review, Emphasis, Art, BFA, following
+
+  ART 3137
+    raw:    "C" or better in (ART2895 OR ART3520) OR Graphic Design 1st Yr Review OR Emphasis in Art BFA OR (Art Minor AND 3 of the following (ART1000 OR ART1020 OR ART1030
+    parsed: (ART 2895 OR ART 3520 OR ART 1000 OR ART 1020 OR ART 1030 OR ART 1055 OR ART 1080 OR ART 1103 OR ART 1104 OR ART 1106 OR ART 1109)
+    didn't understand: Graphic, Design, st, Yr, Review, Emphasis, Art, BFA, Art, Minor, following
+
+  ART 3160
+    raw:    Declared Emphasis in BFA Studio Art, Art Teaching , or completion of Graphic Design 1st year Review
+    parsed: (no requisites)
+    didn't understand: Declared, Emphasis, BFA, Studio, Art, Art, Teaching, completion, Graphic, Design, st, year
+
+  ART 3170
+    raw:    "C" or better in (ART2895 OR ART3520) OR Graphic Design 1st Yr Review OR Emphasis Status in Art BFA OR (Art Minor AND 3 of the following (ART1000 OR ART1020 OR 
+    parsed: (ART 2895 OR ART 3520 OR ART 1000 OR ART 1020 OR ART 1030 OR ART 1055 OR ART 1080 OR ART 1103 OR ART 1104 OR ART 1106 OR ART 1109)
+    didn't understand: Graphic, Design, st, Yr, Review, Emphasis, Art, BFA, Art, Minor, following
+
+  ART 3200
+    raw:    Declared Emphasis in BFA Studio Art, Art Teaching , or completion of Graphic Design 1st year Review
+    parsed: (no requisites)
+    didn't understand: Declared, Emphasis, BFA, Studio, Art, Art, Teaching, completion, Graphic, Design, st, year
+
+  ART 3210
+    raw:    Declared Emphasis in BFA Art OR Art Teaching OR completion of Graphic Design 1st year Review.
+    parsed: (no requisites)
+    didn't understand: Declared, Emphasis, BFA, Art, Art, Teaching, completion, Graphic, Design, st, year, Review
+
+  ART 3220
+    raw:    Declared Emphasis in BFA Art OR Art Teaching OR completion of Graphic Design 1st year Review.
+    parsed: (no requisites)
+    didn't understand: Declared, Emphasis, BFA, Art, Art, Teaching, completion, Graphic, Design, st, year, Review
+
+  ART 3225
+    raw:    "C" or better in (ART2895 OR ART3520) OR Graphic Design 1st Yr Review OR Emphasis in Art BFA OR (Art Minor AND 3 of the following (ART1000 OR ART1020 OR ART1030
+    parsed: (ART 2895 OR ART 3520 OR ART 1000 OR ART 1020 OR ART 1030 OR ART 1055 OR ART 1080 OR ART 1103 OR ART 1104 OR ART 1106 OR ART 1109)
+    didn't understand: Graphic, Design, st, Yr, Review, Emphasis, Art, BFA, Art, Minor, following
+
+  ART 3235
+    raw:    "C" or better in (ART2895 OR ART3520) OR Graphic Design 1st Yr Review OR Emphasis in Art BFA OR (Minor in Art AND 3 of the following (ART1000 OR ART1020 OR ART1
+    parsed: (ART 2895 OR ART 3520 OR [Minor in Art AND])
+    didn't understand: Graphic, Design, st, Yr, Review, Emphasis, Art, BFA, following
+
+  ART 3245
+    raw:    "C" or better in (ART2895 OR ART3520) OR Graphic Design 1st Yr Review OR Emphasis Status in Art BFA OR (Art Minor AND 3 of the following (ART1000 OR ART1020 OR 
+    parsed: (ART 2895 OR ART 3520 OR ART 1000 OR ART 1020 OR ART 1030 OR ART 1055 OR ART 1080 OR ART 1103 OR ART 1104 OR ART 1106 OR ART 1109)
+    didn't understand: Graphic, Design, st, Yr, Review, Emphasis, Art, BFA, Art, Minor, following
+
+  ART 3310
+    raw:    Declared Emphasis in BFA Art OR Art Teaching OR completion of Graphic Design 1st year Review.
+    parsed: (no requisites)
+    didn't understand: Declared, Emphasis, BFA, Art, Art, Teaching, completion, Graphic, Design, st, year, Review
+
+  ART 3320
+    raw:    Declared Emphasis in BFA Art OR Art Teaching OR completion of Graphic Design 1st year Review.
+    parsed: (no requisites)
+    didn't understand: Declared, Emphasis, BFA, Art, Art, Teaching, completion, Graphic, Design, st, year, Review
+
+  ART 3330
+    raw:    Declared Emphasis in BFA Art OR Art Teaching OR completion of Graphic Design 1st year Review.
+    parsed: (no requisites)
+    didn't understand: Declared, Emphasis, BFA, Art, Art, Teaching, completion, Graphic, Design, st, year, Review
+
+  ART 3340
+    raw:    Declared Emphasis in BFA Art OR Art Teaching OR completion of Graphic Design 1st year Review.
+    parsed: (no requisites)
+    didn't understand: Declared, Emphasis, BFA, Art, Art, Teaching, completion, Graphic, Design, st, year, Review
+
+  ART 3360
+    raw:    Declared Emphasis in BFA Art OR Art Teaching OR completion of Graphic Design 1st year Review.
+    parsed: (no requisites)
+    didn't understand: Declared, Emphasis, BFA, Art, Art, Teaching, completion, Graphic, Design, st, year, Review
+
+  ART 3365
+    raw:    Declared Emphasis in BFA Art OR Art Teaching OR completion of Graphic Design 1st year Review.
+    parsed: (no requisites)
+    didn't understand: Declared, Emphasis, BFA, Art, Art, Teaching, completion, Graphic, Design, st, year, Review
+
+  ART 3380
+    raw:    "C" or better in (ART2895 OR ART3520) OR Graphic Design 1st Yr Review OR Emphasis Status in Art BFA OR (Art Minor AND 3 of the following (ART1000 OR ART1020 OR 
+    parsed: (ART 2895 OR ART 3520 OR ART 1000 OR ART 1020 OR ART 1030 OR ART 1055 OR ART 1080 OR ART 1103 OR ART 1104 OR ART 1106 OR ART 1109)
+    didn't understand: Graphic, Design, st, Yr, Review, Emphasis, Art, BFA, Art, Minor, following
+
+  ART 3390
+    raw:    "C" or better in (ART2895 OR ART3520) OR Graphic Design 1st Yr Review OR Emphasis Status in Art BFA OR (Art Minor AND 3 of the following (ART1000 OR ART1020 OR 
+    parsed: (ART 2895 OR ART 3520 OR ART 1000 OR ART 1020 OR ART 1030 OR ART 1055 OR ART 1080 OR ART 1103 OR ART 1104 OR ART 1106 OR ART 1109)
+    didn't understand: Graphic, Design, st, Yr, Review, Emphasis, Art, BFA, Art, Minor, following
+
+  ART 3400
+    raw:    "C" or better in (ART2895 OR ART3520) OR Graphic Design 1st Yr Review OR Emphasis Status in Art BFA OR (Art Minor AND 3 of the following (ART1000 OR ART1020 OR 
+    parsed: (ART 2895 OR ART 3520 OR ART 1000 OR ART 1020 OR ART 1030 OR ART 1055 OR ART 1080 OR ART 1103 OR ART 1104 OR ART 1106 OR ART 1109)
+    didn't understand: Graphic, Design, st, Yr, Review, Emphasis, Art, BFA, Art, Minor, following
+
+  ART 3410
+    raw:    "C" or better in (ART2895 OR ART3520) OR Graphic Design 1st Yr Review OR Emphasis Status in Art BFA OR (Art Minor AND 3 of the following (ART1000 OR ART1020 OR 
+    parsed: (ART 2895 OR ART 3520 OR ART 1000 OR ART 1020 OR ART 1030 OR ART 1055 OR ART 1080 OR ART 1103 OR ART 1104 OR ART 1106 OR ART 1109)
+    didn't understand: Graphic, Design, st, Yr, Review, Emphasis, Art, BFA, Art, Minor, following
+
+  ART 3420
+    raw:    Declared Emphasis in BFA Art OR Art Teaching OR completion of Graphic Design 1st year Review.
+    parsed: (no requisites)
+    didn't understand: Declared, Emphasis, BFA, Art, Art, Teaching, completion, Graphic, Design, st, year, Review
+
+  ART 3430
+    raw:    Declared Emphasis in BFA Art OR Art Teaching OR completion of Graphic Design 1st year Review.
+    parsed: (no requisites)
+    didn't understand: Declared, Emphasis, BFA, Art, Art, Teaching, completion, Graphic, Design, st, year, Review
+
+  ... and 1507 more.
+
+DROPPED EDGES (prereq target absent from this export)
+----------------------------------------
+  ACCTG 6715 -> ACCTG 3600
+  ACCTG 6715 -> ACCTG 3601
+  ANTH 5272 -> ANTH 3220
+  ANTH 5433 -> BIOL 2032
+  ANTH 5433 -> BIOL 6150
+  ARAB 4020 -> MID E 4101
+  ARAB 4272 -> LING 1200
+  ARAB 6020 -> MID E 6101
+  ARCH 4111 -> ARCH 2832
+  ARCH 4852 -> ARCH 2832
+  ART 2250 -> ART 2204
+  ART 2250 -> ART 2205
+  ART 3240 -> ART 2208
+  ART 3650 -> ART 3130
+  ART 3650 -> ART 3135
+  ART 3680 -> ART 3130
+  ART 3680 -> ART 3135
+  ART 4150 -> ART 4120
+  ART 4170 -> ART 3150
+  ART 4190 -> ART 4160
+  ART 4795 -> ART 4000
+  ART 4900 -> ART 4000
+  ARTX 2535 -> ARTX 2000
+  ARTX 2740 -> ART 2206
+  ARTX 2740 -> ART 2207
+  ARTX 2740 -> ARTX 2000
+  ARTX 4950 -> ART 2060
+  ARTX 4950 -> ARTX 2000
+  ARTX 4950 -> ARTX 3000
+  ARTX 4950 -> ARTX 3400
+  ARTX 4950 -> ARTX 3600
+  ARTX 4950 -> ARTX 3800
+  ASTR 3070 -> PHYS 3210
+  ASTR 4060 -> PHYS 3210
+  ASTR 4060 -> PHYS 3220
+  ASTR 6015 -> ASTR 3060
+  ASTR 6015 -> PHYS 3060
+  ASTR 6560 -> ASTR 3060
+  ASTR 6560 -> PHYS 3060
+  ASTR 6570 -> ASTR 3060
